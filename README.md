@@ -32,4 +32,4 @@ The initial fallback list is in `src/data/events.json`. Each record follows the 
 - Calendar links open Google Calendar with the event title, local event time, organizer, OD status, and proof instructions.
 - The sample registration links are placeholders and should be replaced with real event links before publishing.
 - Theme preference and submitted drafts are stored in local storage.
-# od-board-vitap
+
