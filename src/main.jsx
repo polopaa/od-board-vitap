@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Search, Sun, Moon, Plus, CalendarDays, Clock3, MapPin, ArrowUpRight, ChevronDown, X, ClipboardCheck, Sparkles, SlidersHorizontal, CalendarPlus, AlertCircle, ArrowRight, RefreshCw, CheckCircle2 } from 'lucide-react'
+import { Analytics } from '@vercel/analytics/react'
 import seedEvents from './data/events.json'
 import './styles.css'
 
@@ -140,6 +141,7 @@ function App() {
   }
 
   return <div className={dark ? 'app dark' : 'app'}>
+    <Analytics />
     <header className="site-header"><a className="brand" href="#top"><span className="brand-mark"><CalendarDays size={20}/></span><span>OD<span className="brand-light">Board</span><small>CAMPUS EVENTS, SORTED.</small></span></a><div className="header-actions"><button className="icon-button theme-button" onClick={switchTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}>{dark ? <Sun size={18}/> : <Moon size={18}/>}<span>{dark ? 'Light mode' : 'Dark mode'}</span></button><button className="icon-button refresh-button" onClick={loadEvents} disabled={loadState === 'loading'} aria-label="Refresh events" title="Refresh events"><RefreshCw size={16} className={loadState === 'loading' ? 'spin' : ''}/></button><button className="button button-primary submit-button" onClick={() => setModal(true)}><Plus size={17}/> Submit event</button></div></header>
     <main id="top"><section className="hero"><div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> YOUR CAMPUS, IN THE LOOP</div><h1>Make room for<br/><span>what matters.</span></h1><p>Discover campus events that count toward your attendance.<br className="desktop-break"/> Find your next thing, and know exactly where you stand on OD.</p><div className="hero-foot"><div className="avatar-stack"><span>✳</span><span>✦</span><span>◉</span></div><span>Made for campus life <b>·</b> Updated by your community</span></div></div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-note"><span className="note-pin">✳</span><div className="note-date">THIS WEEK</div><strong>Show up.<br/>Get the OD.</strong><div className="note-rule"/><span className="note-meta"><span/> 6 events on the board</span></div><div className="hero-sticker sticker-one">YOUR TIME<br/>COUNTS <ArrowRight size={15}/></div><div className="hero-sticker sticker-two">✳</div></div></section>
     <section className="board-section"><div className="board-heading"><div><div className="eyebrow">THE NOTICE BOARD</div><h2>Find your next <span>yes.</span></h2></div><div className="event-count"><Sparkles size={16}/><span><b>{filtered.length}</b> {tab === 'Review Queue' ? 'drafts to review' : 'events to explore'}</span></div></div>
